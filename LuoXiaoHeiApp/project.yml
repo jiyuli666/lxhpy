@@ -44,5 +44,5 @@ targets:
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.lxhpy.luoxiaohei
       PRODUCT_NAME: LuoXiaoHei
-      MARKETING_VERSION: "1.5.1"
+      MARKETING_VERSION: "1.7.0"
       CURRENT_PROJECT_VERSION: "1"
