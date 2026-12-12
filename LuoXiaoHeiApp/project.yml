@@ -4,7 +4,6 @@ options:
   deploymentTarget:
     iOS: "14.0"
   xcodeVersion: "15.0"
-  projectFormat: xcode13
 settings:
   base:
     CODE_SIGN_STYLE: Automatic
@@ -29,10 +28,12 @@ targets:
     sources:
       - path: LuoXiaoHei/AppDelegate.swift
       - path: LuoXiaoHei/Sources
-    resources:
       - path: LuoXiaoHei/Resources
+        buildPhase: resources
       - path: LuoXiaoHei/Assets.xcassets
+        buildPhase: resources
       - path: LuoXiaoHei/Base.lproj/LaunchScreen.storyboard
+        buildPhase: resources
     info:
       path: LuoXiaoHei/Info.plist
       properties:
