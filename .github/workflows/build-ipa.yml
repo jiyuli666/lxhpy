@@ -182,7 +182,7 @@ jobs:
           plutil -replace CFBundleName -string "罗小黑战记" "$APP_DIR/Info.plist"
           plutil -replace CFBundleExecutable -string "LuoXiaoHei" "$APP_DIR/Info.plist"
           plutil -replace CFBundleIdentifier -string "com.lxhpy.luoxiaohei" "$APP_DIR/Info.plist"
-          plutil -replace CFBundleShortVersionString -string "1.5.1" "$APP_DIR/Info.plist"
+          plutil -replace CFBundleShortVersionString -string "1.7.0" "$APP_DIR/Info.plist"
           plutil -replace CFBundleVersion -string "1" "$APP_DIR/Info.plist"
           plutil -replace MinimumOSVersion -string "14.0" "$APP_DIR/Info.plist"
           # 2. 移除 UIApplicationSceneManifest（走传统 AppDelegate 启动）
