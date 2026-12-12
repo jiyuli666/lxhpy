@@ -12,15 +12,26 @@ public final class ImageAssetStore {
     }
 
     private func loadMapping() {
-        var url: URL? = Bundle.main.url(forResource: "image_mapping", withExtension: "json")
-        if url == nil, let p = Bundle.main.path(forResource: "image_mapping", ofType: "json") {
-            url = URL(fileURLWithPath: p)
+        // 各语言的条目标题不同，优先加载当前语言的映射，缺失时回退到中文映射
+        let language = ConfigManager.shared.config.language
+        for name in ["image_mapping_\(language)", "image_mapping"] {
+            var url: URL? = Bundle.main.url(forResource: name, withExtension: "json")
+            if url == nil, let p = Bundle.main.path(forResource: name, ofType: "json") {
+                url = URL(fileURLWithPath: p)
+            }
+            guard let finalURL = url,
+                  let data = try? Data(contentsOf: finalURL),
+                  let json = try? JSONSerialization.jsonObject(with: data) as? [String: [String]]
+            else { continue }
+            imagesByTitle = json
+            return
         }
-        guard let finalURL = url,
-              let data = try? Data(contentsOf: finalURL),
-              let json = try? JSONSerialization.jsonObject(with: data) as? [String: [String]]
-        else { return }
-        imagesByTitle = json
+    }
+
+    /// 切换语言后重新加载映射
+    public func reload() {
+        imagesByTitle = [:]
+        loadMapping()
     }
 
     /// 通过标题查询关联的图片文件名

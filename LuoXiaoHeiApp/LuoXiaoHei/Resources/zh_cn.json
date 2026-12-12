@@ -129,5 +129,17 @@
   "text_file": "文本文件",
   "update_check_failed": "检查更新失败",
   "update_found": "发现新版本",
-  "new_version_available": "发现新版本:"
+  "new_version_available": "发现新版本:",
+  "photo_folder_suffix": "照片",
+  "exported_count": "成功导出 {count} 张图片",
+  "auto_update_startup": "开机自动检测更新",
+  "startup_update_failed": "无法写入开机启动项",
+  "update_notify_title": "发现新版本",
+  "update_notify_body": "罗小黑战记辟谣查询工具 V{version} 已发布，请前往官网下载更新。",
+  "default_image_viewer": "图片查看器",
+  "default_image_viewer_desc": "注册后可在 Windows 默认应用中把本软件设为图片查看器，双击图片即可直接查看。",
+  "set_default_image_viewer": "设为默认图片查看器",
+  "image_viewer_registered": "已注册。请在打开的 Windows 设置中选择本软件作为图片查看器。",
+  "image_viewer_register_failed": "注册失败，请稍后重试。",
+  "related_images": "相关图片（共 {count} 张）"
 }

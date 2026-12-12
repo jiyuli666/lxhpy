@@ -7,11 +7,15 @@ public final class SettingsViewController: UIViewController, UITableViewDataSour
         "zh_cn": "简体中文",
         "zh_tw": "繁體中文",
         "en_gb": "English (UK)",
+        "en_us": "English (US)",
         "ja": "日本語",
         "ko": "한국어",
-        "ru": "Русский"
+        "ru": "Русский",
+        "es": "Español",
+        "pt": "Português",
+        "fr": "Français"
     ]
-    private let languageCodes = ["zh_cn", "zh_tw", "en_gb", "ja", "ko", "ru"]
+    private let languageCodes = ["zh_cn", "zh_tw", "en_gb", "en_us", "ja", "ko", "ru", "es", "pt", "fr"]
 
     public override func viewDidLoad() {
         super.viewDidLoad()
@@ -109,7 +113,7 @@ public final class SettingsViewController: UIViewController, UITableViewDataSour
             let cell = UITableViewCell(style: .value1, reuseIdentifier: "AboutCell")
             if indexPath.row == 0 {
                 cell.textLabel?.text = loc("current_version")
-                cell.detailTextLabel?.text = "v1.5.1"
+                cell.detailTextLabel?.text = "v1.7.0"
                 cell.selectionStyle = .none
             } else if indexPath.row == 1 {
                 cell.textLabel?.text = loc("user_agreement")
@@ -137,6 +141,7 @@ public final class SettingsViewController: UIViewController, UITableViewDataSour
             ConfigManager.shared.setLanguage(code)
             Localization.shared.load(language: code)
             RumorDataStore.shared.reload()
+            ImageAssetStore.shared.reload()
             NotificationCenter.default.post(name: .languageDidChange, object: nil)
             tableView.reloadData()
             navigationController?.popToRootViewController(animated: true)
